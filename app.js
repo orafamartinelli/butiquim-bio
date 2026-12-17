@@ -30,6 +30,24 @@
       return null;
     }
   }
+  // AGENDA DO VICTOR (Rafa 17/12/2026): quarta/quinta/véspera que estão na planilha dele viram botão
+  // sozinhas (worker da lista, /api/agenda/noites-extras, com janela visivelDe/visivelAte). Falhou = sem
+  // botão extra; sexta/sábado/domingo do config continuam sempre.
+  async function buscaNoitesExtras() {
+    if (location.protocol === 'file:' || !CONFIG.agendaApi) return [];
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3000);
+      const r = await fetch(CONFIG.agendaApi, { signal: ctrl.signal, cache: 'no-store' });
+      clearTimeout(timer);
+      const j = r.ok ? await r.json() : null;
+      return j && Array.isArray(j.listas) ? j.listas : [];
+    } catch (e) {
+      console.warn('bio: agenda indisponível, só listas fixas', e);
+      return [];
+    }
+  }
+  const promessaNoites = buscaNoitesExtras();
   const Q = CONFIG.qualificacao || {};
   const regraLigada = !!Q.ativa && (!Q.valeDesde || agora >= Date.parse(Q.valeDesde));
   const promessaQualificacao = regraLigada ? buscaQualificacao(Q, debug !== null ? agora : null) : Promise.resolve(null);
@@ -71,7 +89,9 @@
   // Lista pode ter janela de data (visivelDe/visivelAte), igual aos blocos temporários — é como
   // entram as noites avulsas (véspera de feriado etc.) sem ninguém precisar lembrar de tirar
   // depois. Lista SEM data continua aparecendo sempre (Rafa 04/11/2026).
-  for (const l of CONFIG.listas) {
+  const noitesAgenda = (await promessaNoites).filter((l) => l && l.url && l.rotulo);
+  const urlsConfig = new Set(CONFIG.listas.map((l) => l.url));
+  for (const l of [...noitesAgenda.filter((l) => !urlsConfig.has(l.url)), ...CONFIG.listas]) {
     if (!Rotacao.blocoVisivel(l, agora)) continue;
     html += botao(l.url, l.rotulo, l.sub, 'star');
   }

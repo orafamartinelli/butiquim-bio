@@ -81,9 +81,10 @@
     // 🎉 QUINTA 19/11/2026: véspera do feriado de 20/11 (Consciência Negra, numa sexta). Cai na
     // página /feriado/, não na /quinta/, pra o cadastro entrar nos relatórios como "Feriado" e
     // não se misturar com quinta comum. Sai sexta 20/11 às 9h (pega quem procura de madrugada).
+    // Desde 17/12/2026 quarta/quinta/véspera vêm SOZINHAS da agenda do Victor (planilha → butiquim_social_posts)
+    // por esta API; aparecem 7 dias antes e somem à 01h do dia seguinte. Não precisa mais escrever aqui.
+    agendaApi: 'https://lista.obutiquim.com.br/api/agenda/noites-extras',
     listas: [
-      // 🎤 QUINTA 17/12/2026 (Gui Silva): quinta comum com evento. Entra 17/12, sai sozinho 18/12 à 1h (pedido do Rafa).
-      { rotulo: 'LISTA DE QUINTA 17/12', sub: 'Hoje com Gui Silva — garanta seu desconto', url: 'https://lista.obutiquim.com.br/quinta/?utm_source=Instagram&utm_medium=BioInsta&utm_campaign=Quinta1712', visivelDe: '2026-12-17T00:00:00-03:00', visivelAte: '2026-12-18T01:00:00-03:00' },
       { rotulo: 'LISTA DE QUINTA 19/11', sub: 'Véspera de feriado — garanta seu desconto', url: 'https://lista.obutiquim.com.br/feriado/?utm_source=Instagram&utm_medium=BioInsta&utm_campaign=VesperaFeriado1911', visivelDe: '2026-11-04T00:00:00-03:00', visivelAte: '2026-11-20T09:00:00-03:00' },
       { rotulo: 'LISTA DE SEXTA', sub: 'Garanta seu desconto', url: 'https://obutiquim.com.br/sexta-feira/?utm_source=Instagram&utm_medium=BioInsta&utm_campaign=SextaOrganico' },
       { rotulo: 'LISTA DE SÁBADO', sub: 'Garanta seu desconto', url: 'https://obutiquim.com.br/sabado/?utm_source=Instagram&utm_medium=BioInsta&utm_campaign=SabadoOrganico' },
